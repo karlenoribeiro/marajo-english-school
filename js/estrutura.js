@@ -1,13 +1,18 @@
-// Mini carrossel da sessão "Estrutura"
-<<<<<<< HEAD
+/**
+ * Carrossel da sessão "Estrutura"
+ * Funcionalidades: navegação por dots, autoplay, pause on hover, fallback de imagem
+ */
 (function () {
-  // Elementos principais
+  'use strict';
+
+  // ===== ELEMENTOS =====
   const image = document.getElementById('estruturaImage');
-  if (!image) return;
+  if (!image) return; // Segurança: sai se o elemento não existir
 
   const dots = document.querySelectorAll('#estrutura .estrutura__dots .dot');
+  const viewport = document.querySelector('#estrutura .estrutura__viewport');
 
-  // Lista de imagens (confira os nomes/paths em assets/)
+  // ===== CONFIGURAÇÃO =====
   const imgs = [
     'assets/imagens/contru1.jpg',
     'assets/imagens/contru2.jpg',
@@ -16,116 +21,136 @@
     'assets/imagens/contru5.jpg',
     'assets/imagens/constru6.jpeg'
   ];
-
-  // Fallback caso alguma imagem quebre
+  
   const FALLBACK = 'assets/placeholder.webp';
-  image.addEventListener('error', () => {
-    if (image.src.indexOf(FALLBACK) === -1) image.src = FALLBACK;
-  });
+  const AUTOPLAY_INTERVAL = 6000; // 6 segundos
 
+  // ===== ESTADO =====
   let current = 0;
+  let timer = null;
 
+  // ===== FUNÇÕES =====
+
+  /**
+   * Atualiza o estado visual dos dots
+   */
   function updateDots(index) {
-    dots.forEach((d, i) => {
-      d.classList.toggle('is-active', i === index);
-      d.setAttribute('aria-selected', String(i === index));
+    dots.forEach(function (dot, i) {
+      const isActive = i === index;
+      dot.classList.toggle('is-active', isActive);
+      dot.setAttribute('aria-selected', String(isActive));
     });
   }
 
+  /**
+   * Navega para um slide específico
+   */
   function goTo(index) {
-    current = index;
-    image.src = imgs[current];
-    updateDots(current);
-=======
-(function(){
-  // Garante que o elemento 'image' exista antes de tentar usá-lo
-  const image = document.getElementById('estruturaImage');
-  if (!image) return; 
-
-  // Seletor mais específico para evitar conflitos com outros carrosséis
-  const dots = document.querySelectorAll('#estrutura .estrutura__dots .dot'); 
-
-  // Todas as imagens reais da pasta assets (Verifique se esses nomes estão corretos)
-  const imgs = [
-    'assets/contru1.jpg',
-    'assets/contru2.jpg',
-    'assets/contru3.jpg',
-    'assets/contru4.jpg',
-    'assets/contru5.jpg',
-    'assets/constru6.jpeg'
-  ];
-
-  let current = 0;
-
-  function goTo(index){
-    current = index;
-    // 1. Atualiza a imagem
-    image.src = imgs[current]; 
+    // Validação de índice
+    if (index < 0) index = imgs.length - 1;
+    if (index >= imgs.length) index = 0;
     
-    // 2. Atualiza a classe das bolinhas
-    dots.forEach(d => d.classList.remove('is-active'));
-    // É seguro assumir que 'dots' é um NodeList, então o índice é válido.
-    if (dots[current]) {
-        dots[current].classList.add('is-active');
-    }
->>>>>>> f78b380bdfb8cf5175e6eb3cf165baf855a5f43d
+    current = index;
+    
+    // Atualiza imagem com transição suave
+    image.style.opacity = '0';
+    setTimeout(function () {
+      image.src = imgs[current];
+      image.style.opacity = '1';
+    }, 150);
+    
+    updateDots(current);
   }
 
-  dots.forEach(dot => {
-    dot.addEventListener('click', (e) => {
-<<<<<<< HEAD
+  /**
+   * Próximo slide (para autoplay)
+   */
+  function next() {
+    goTo((current + 1) % imgs.length);
+  }
+
+  /**
+   * Inicia/reinicia o autoplay
+   */
+  function startAutoplay() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(next, AUTOPLAY_INTERVAL);
+  }
+
+  /**
+   * Para o autoplay
+   */
+  function stopAutoplay() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  // ===== EVENTOS =====
+
+  // Clique nos dots
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function (e) {
       const idx = Number(e.currentTarget.dataset.index);
-      if (!Number.isNaN(idx)) goTo(idx);
+      if (!Number.isNaN(idx) && idx >= 0 && idx < imgs.length) {
+        goTo(idx);
+        stopAutoplay(); // Pausa autoplay ao interagir manualmente
+        setTimeout(startAutoplay, AUTOPLAY_INTERVAL); // Retoma após intervalo
+      }
+    });
+
+    // Acessibilidade: navegação por teclado
+    dot.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const idx = Number(e.currentTarget.dataset.index);
+        if (!Number.isNaN(idx)) goTo(idx);
+      }
     });
   });
 
-  // Autoplay (6s) + pausa no hover
-  let timer;
-  const startAutoplay = () => {
-    clearInterval(timer);
-    timer = setInterval(() => {
-      const next = (current + 1) % imgs.length;
-      goTo(next);
-    }, 6000);
-  };
-
-  const viewport = document.querySelector('#estrutura .estrutura__viewport');
+  // Pause no hover (desktop)
   if (viewport) {
-    viewport.addEventListener('mouseenter', () => clearInterval(timer));
+    viewport.addEventListener('mouseenter', stopAutoplay);
     viewport.addEventListener('mouseleave', startAutoplay);
   }
 
-  // Inicializa
-  goTo(0);
-  startAutoplay();
-})();
-=======
-      // Garante que o índice seja um número
-      const idx = Number(e.currentTarget.dataset.index); 
-      goTo(idx);
-    });
+  // Fallback para imagem quebrada
+  image.addEventListener('error', function () {
+    if (image.src.indexOf(FALLBACK) === -1) {
+      console.warn('Imagem não carregou, usando fallback:', image.src);
+      image.src = FALLBACK;
+    }
   });
 
-  // Auto-play opcional (6s)
-  let timer; 
-  const startAutoplay = () => {
-     // Limpa o intervalo anterior antes de criar um novo
-     clearInterval(timer); 
-     timer = setInterval(() => {
-        const next = (current + 1) % imgs.length;
-        goTo(next);
-      }, 6000);
-  }
-  
-  // Pausa autoplay ao passar o mouse
-  const viewport = document.querySelector('#estrutura .estrutura__viewport');
-  if (viewport){
-    viewport.addEventListener('mouseenter', () => clearInterval(timer));
-    viewport.addEventListener('mouseleave', startAutoplay); // Volta a rodar ao tirar o mouse
+  // Pré-carrega próxima imagem para smoother transition
+  function preloadNext() {
+    const nextIdx = (current + 1) % imgs.length;
+    const img = new Image();
+    img.src = imgs[nextIdx];
   }
 
-  // inicia na primeira imagem e define a primeira bolinha como ativa
-  goTo(0); 
-  startAutoplay();
+  // ===== INICIALIZAÇÃO =====
+  function init() {
+    // Define imagem inicial
+    image.src = imgs[0];
+    updateDots(0);
+    
+    // Inicia autoplay
+    startAutoplay();
+    
+    // Pré-carrega segunda imagem
+    preloadNext();
+    
+    console.log('✅ Carrossel "Estrutura" inicializado');
+  }
+
+  // Executa quando DOM estiver pronto
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
 })();
->>>>>>> f78b380bdfb8cf5175e6eb3cf165baf855a5f43d
