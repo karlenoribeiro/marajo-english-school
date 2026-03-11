@@ -1,0 +1,77 @@
+/* ===== HERO ===== */
+.pd-hero {
+  padding: 64px 16px 40px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6faf8 100%);
+  text-align: center;
+}
+.pd-hero .container { max-width: 1100px; margin: 0 auto; }
+.pd-hero h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 8px; }
+.pd-hero p { font-size: clamp(16px, 2.2vw, 18px); color: #4a4a4a; }
+
+/* ===== BLOCO DIREÇÃO (imagem + texto) ===== */
+.pd-direcao { padding: 48px 16px; }
+.pd-direcao .container { max-width: 1100px; margin: 0 auto; }
+.pd-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 32px;
+  align-items: center;
+}
+.pd-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+  object-fit: cover;
+}
+.pd-texto h2 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+.pd-texto .divisor {
+  width: 72px; height: 4px; background: #ff6b35; border-radius: 4px; margin: 10px 0 18px;
+}
+.pd-texto p { line-height: 1.75; color: #333; font-size: 17px; }
+.pd-assinatura { margin-top: 14px; font-weight: 600; color: #0a6e4f; }
+
+/* ===== MVV ===== */
+.pd-mvv { padding: 36px 16px 24px; background: #ffffff; }
+.pd-mvv .container { max-width: 1100px; margin: 0 auto; }
+.mvv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.mvv-card {
+  background: #f7fbf9;
+  border: 1px solid #e7f0ec;
+  border-radius: 18px;
+  padding: 22px 18px;
+  box-shadow: 0 6px 16px rgba(10, 110, 79, 0.06);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.mvv-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(10,110,79,.1); }
+.mvv-ico { font-size: 26px; color: #0a6e4f; margin-bottom: 8px; }
+.mvv-card h3 { margin: 0 0 6px; font-size: 20px; }
+.mvv-card p { margin: 0; color: #3f3f3f; line-height: 1.7; }
+
+/* ===== BOTÃO VOLTAR (similar à Estrutura) ===== */
+.pd-voltar { padding: 24px 16px 56px; background: #fff; }
+.pd-voltar .container { max-width: 1100px; margin: 0 auto; text-align: center; }
+.btn-voltar-direcao {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid #0a6e4f;
+  color: #0a6e4f;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease, transform .1s ease;
+}
+.btn-voltar-direcao:hover { background: #0a6e4f; color: #fff; transform: translateY(-1px); }
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 990px) {
+  .pd-grid { grid-template-columns: 1fr; }
+  .pd-media { order: -1; }
+}
+@media (max-width: 720px) {
+  .mvv-grid { grid-template-columns: 1fr; }
+}

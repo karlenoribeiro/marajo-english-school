@@ -1,0 +1,110 @@
+/* ================================
+   ONDE ENCONTRAR A MES (Sessão)
+   ================================ */
+
+.ONDEMES {
+  /* Fundo levemente diferente para separar da sessão anterior */
+  background: #F7F9FC; /* cinza bem claro, mantém o padrão clean do site */
+  position: relative;
+  z-index: 0;
+  padding: 60px 0;
+  /* linha sutil no topo para separar sessões */
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Container opcional: garante espaçamento lateral coerente caso
+   algum CSS global tenha alterado o .row */
+.ONDEMES .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+
+/* GRID PRINCIPAL: duas colunas lado a lado em telas médias+ */
+.ONDEMES .row {
+  display: grid;
+  grid-template-columns: 1fr; /* mobile: colunas empilhadas */
+  gap: 30px;
+}
+
+/* Título centralizado e com respiro */
+.ONDEMES .TITULOOEN {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.ONDEMES .TITULOOEN .carrossel-title {
+  margin: 0; /* mantém o mesmo comportamento anterior do título */
+}
+
+/* Cada coluna recebe padding lateral
+   para que o subtítulo não “grude” na borda esquerda */
+.ONDEMES .oen-col {
+  padding-inline: 8px;
+}
+
+/* Subtítulos — agora centralizados e com hierarquia visual */
+.ONDEMES .oen-subtitulo {
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.2vw + 0.8rem, 1.35rem);
+  margin: 6px 0 12px 0;
+  text-transform: uppercase;
+  color: #1F2937;          /* cinza escuro legível */
+  text-align: center;      /* CENTRALIZA subtítulos para melhor apresentação */
+  letter-spacing: 0.5px;
+}
+
+/* Card envoltório (caixa branca com sombra) */
+.ONDEMES .oen-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  padding: 14px;
+}
+
+/* Wrapper para iframes responsivos */
+.ONDEMES .oen-embed {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f4f4f4;
+}
+
+@supports not (aspect-ratio: 16 / 9) {
+  .ONDEMES .oen-embed {
+    height: 0;
+    padding-bottom: 56.25%;
+  }
+  .ONDEMES .oen-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Iframe */
+.ONDEMES .oen-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  border-radius: 10px;
+}
+
+/* Responsividade: lado a lado em telas médias+ e ajuste fino */
+@media (min-width: 768px) {
+  .ONDEMES .row {
+    grid-template-columns: 1fr 1fr; /* lado a lado */
+    align-items: start;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ONDEMES .oen-subtitulo {
+    font-size: 1.25rem;
+  }
+}

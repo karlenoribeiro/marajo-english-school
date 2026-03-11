@@ -1,0 +1,95 @@
+/* ===== HERO (idêntico à Palavra da Direção) ===== */
+.rs-hero {
+  padding: 64px 16px 40px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6faf8 100%);
+  text-align: center;
+}
+.rs-hero .container { max-width: 1100px; margin: 0 auto; }
+.rs-hero h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 8px; }
+.rs-hero p { font-size: clamp(16px, 2.2vw, 18px); color: #4a4a4a; }
+
+/* ===== SEÇÃO 2 – CLARO MAIS ESCURO ===== */
+.rs-bloco { 
+  padding: 48px 16px; 
+  background: #f6faf8; 
+}
+.rs-bloco .container { max-width: 1100px; margin: 0 auto; }
+.rs-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 32px;
+  align-items: center;
+}
+.rs-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+  object-fit: cover;
+}
+.rs-texto h2 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+.rs-texto .divisor {
+  width: 72px; height: 4px; background: #ff6b35; border-radius: 4px; margin: 10px 0 18px;
+}
+.rs-texto p { line-height: 1.75; color: #333; font-size: 17px; }
+.rs-texto .callout {
+  background: #f7fbf9;
+  border: 1px solid #e7f0ec;
+  border-left: 4px solid #0a6e4f;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin: 12px 0 16px;
+}
+.rs-lista { margin: 14px 0 0; padding-left: 0; list-style: none; }
+.rs-lista li { margin: 8px 0; color: #2f2f2f; }
+.rs-lista i { color: #0a6e4f; margin-right: 8px; }
+.rs-assinatura { margin-top: 14px; font-weight: 600; color: #0a6e4f; }
+
+/* ===== SEÇÃO 3 – VOLTA AO CLARO (BRANCO) ===== */
+.rs-programas { padding: 36px 16px 24px; background: #ffffff; }
+.rs-cards {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.rs-card {
+  background: #f7fbf9;
+  border: 1px solid #e7f0ec;
+  border-radius: 18px;
+  padding: 22px 18px;
+  box-shadow: 0 6px 16px rgba(10, 110, 79, 0.06);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.rs-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(10,110,79,.1); }
+.rs-ico { font-size: 26px; color: #0a6e4f; margin-bottom: 8px; }
+.rs-card h3 { margin: 0 0 6px; font-size: 20px; }
+.rs-card p { margin: 0; color: #3f3f3f; line-height: 1.7; }
+
+/* ===== SEÇÃO 4 – ALTERNÂNCIA (CLARO MAIS ESCURO) ===== */
+.rs-voltar { padding: 24px 16px 56px; background: #f6faf8; }
+.rs-voltar .container { max-width: 1100px; margin: 0 auto; text-align: center; }
+.btn-voltar-rs {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid #0a6e4f;
+  color: #0a6e4f;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease, transform .1s ease;
+}
+.btn-voltar-rs:hover { background: #0a6e4f; color: #fff; transform: translateY(-1px); }
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 990px) {
+  .rs-grid { grid-template-columns: 1fr; }
+  .rs-media { order: -1; }
+}
+@media (max-width: 720px) {
+  .rs-cards { grid-template-columns: 1fr; }
+}
+
+/* Destaque do item ativo no submenu */
+.submenu a.active { font-weight: 700; color: #e53935; }

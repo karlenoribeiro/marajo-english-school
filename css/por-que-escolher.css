@@ -1,0 +1,152 @@
+/* ===== Seção: PORQUE ESCOLHER ===== */
+
+#escolher-marajo{
+  padding: 60px 0;
+  background: linear-gradient(180deg, #f9fafb 0%, #f4f6f8 100%);
+  overflow-x: hidden; /* evita qualquer scroll horizontal */
+}
+
+/* Título H2 — totalmente herdado de css/titulos.css */
+#escolher-marajo .carrossel-title{
+  /* NÃO definir font-size/cor aqui para não competir com o design system */
+  text-align: center;
+  margin: 0 auto 28px;
+  max-width: 1100px;
+}
+
+/* GRID fluido de 6 → 4 → 3 → 2 → 1 colunas (desktop/tablet) */
+.beneficios-container{
+  box-sizing: border-box;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 16px;
+
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  overflow: visible;
+}
+
+/* Card */
+.beneficios-card{
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.beneficios-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.14);
+}
+
+/* Mídia */
+.beneficios-media{
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+}
+.beneficios-media img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Conteúdo */
+.beneficios-content{
+  padding: 12px 14px 14px;
+  text-align: center;
+}
+
+/* Título H3 — herda de css/titulos.css */
+.beneficios-title{
+  /* NÃO definir font-size/cor aqui — segue o design system */
+  margin: 0 0 6px 0;
+}
+
+/* Texto */
+.beneficios-text{
+  margin: 0;
+  font-size: clamp(12px, .95vw, 14px);
+  line-height: 1.45;
+  color: #444;
+}
+
+/* Botões de navegação — escondidos por padrão (desktop/tablet) */
+.beneficios-nav{
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0,0,0,.45);
+  color: #fff;
+  cursor: pointer;
+  line-height: 40px;
+  text-align: center;
+  backdrop-filter: blur(3px);
+}
+#escolher-marajo{ position: relative; }
+.beneficios-nav--prev{ left: 6px; }
+.beneficios-nav--next{ right: 6px; }
+
+/* Breakpoints desktop/tablet */
+@media (max-width: 1200px){
+  .beneficios-container{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 992px){
+  .beneficios-container{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .beneficios-media{ height: 110px; }
+  .beneficios-card{ min-height: 210px; }
+}
+@media (max-width: 768px){
+  .beneficios-container{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beneficios-media{ height: 105px; }
+}
+
+/* ===== MODO CARROSSEL — SOMENTE MOBILE ===== */
+@media (max-width: 520px){
+  #escolher-marajo{ padding: 40px 0; }
+
+  /* transforma a grade em um trilho horizontal com snap */
+  .beneficios-container{
+    display: flex;
+    gap: 14px;
+    padding: 0 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;      /* Firefox */
+  }
+  .beneficios-container::-webkit-scrollbar{
+    display: none;              /* WebKit */
+  }
+
+  /* cada card ocupa ~85% da largura da viewport para dar respiro nas laterais */
+  .beneficios-card{
+    flex: 0 0 85%;
+    max-width: 85%;
+    min-width: 85%;
+    min-height: 190px;
+    margin: 0;                  /* o gap já cuida do espaçamento */
+    scroll-snap-align: center;
+  }
+
+  .beneficios-media{ height: 90px; }
+
+  /* exibir os botões no mobile */
+  .beneficios-nav{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,131 @@
+/* ===== Rodapé MES ===== */
+.mes-footer {
+  margin-top: 0;
+  background: #f7e4c0; /* tom bege do print */
+  color: #3b0d0d;      /* marrom escuro usado na identidade */
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+/* Acessibilidade: classe utilitária para esconder título visualmente */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* Linha 1: 5 colunas responsivas */
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.2fr 1.2fr 1fr;
+  gap: 28px;
+  align-items: start;
+  padding: 28px clamp(16px, 3vw, 48px);
+}
+
+/* Colunas */
+.footer-col { min-width: 0; }
+
+.footer-title {
+  font-size: clamp(0.95rem, 0.6rem + 0.7vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: .02em;
+  margin: 0 0 12px;
+  color: #7a1a1a;
+  text-transform: uppercase;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: clamp(0.92rem, 0.8rem + 0.3vw, 1rem);
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: grid; gap: 6px;
+  font-size: clamp(0.92rem, 0.8rem + 0.3vw, 1rem);
+}
+
+.footer-list a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+.footer-list a:hover, .footer-list a:focus { border-bottom-color: currentColor; outline: none; }
+
+.footer-list i,
+.footer-text i { margin-right: 8px; }
+
+/* Marca (logo + nome) */
+.footer-brand { text-align: center; }
+.footer-logo {
+  width: clamp(64px, 7vw, 92px);
+  height: auto;
+  display: block;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 0 0 rgba(0,0,0,0));
+}
+.footer-brand-name {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1rem, 0.7rem + 0.9vw, 1.15rem);
+}
+
+/* Redes sociais */
+.footer-social {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.social-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #3b0d0d;
+  color: #f7e4c0;
+  text-decoration: none;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.social-btn:hover, .social-btn:focus {
+  transform: translateY(-2px);
+  opacity: .9;
+  outline: none;
+}
+
+/* ===== Linha 2: faixa preta inferior (duas linhas) ===== */
+.footer-bottom {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  padding: 12px clamp(12px, 2vw, 24px);
+}
+.footer-legal{
+  margin: 0;
+  font-size: clamp(0.82rem, 0.7rem + 0.3vw, 0.95rem);
+  letter-spacing: .01em;
+
+  /* GARANTE 2 LINHAS FIXAS EM QUALQUER TELA */
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+.footer-legal .legal-line{
+  display: block;
+  line-height: 1.35;
+  white-space: normal;   /* quebra natural se a linha for muito longa */
+}
+
+/* (removido o separador por ponto) */
+.dot-sep{ display:none; }
+
+/* ======= Breakpoints ======= */
+@media (max-width: 992px) {
+  .footer-top { grid-template-columns: 1.2fr 1fr 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 720px) {
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+
+@media (max-width: 480px) {
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-brand { text-align: left; }
+}

@@ -1,0 +1,312 @@
+/* Arquivo: navbar-borda.css */
+
+/* ========================= VARIÁVEIS ========================= */
+:root{
+  --primary: #004d40;
+  --primary-strong: #003b32;
+  --accent: #ffc107;            /* amarelo do botão */
+  --text-dark: #1f2937;
+  --text-light: #ffffff;
+
+  --nav-h: 72px;
+  --nav-radius: 999px;
+  --nav-gap: 1.25rem;
+  --nav-offset: 16px;
+
+  --bg-light-mint: #e8f6f3;
+
+  --bg-pill: rgba(255,255,255,0.92);
+  --bg-pill-scrolled: rgba(0,77,64,0.96);
+  --shadow-default: 0 1px 3px rgba(0,0,0,0.08), 0 5px 15px rgba(0,0,0,0.12);
+  --shadow-scrolled: 0 3px 10px rgba(0,0,0,.25), 0 10px 24px rgba(0,0,0,.35);
+
+  --hover-bg-light: rgba(0,77,64,0.08);
+  --hover-bg-dark: rgba(255,255,255,0.14);
+  --hover-outline: rgba(0,0,0,.06);
+
+  /* NOVO: tokens específicos do mobile */
+  --mobile-menu-bg: rgba(0,77,64,0.98);
+  --mobile-card-bg: #0b584f;
+  --mobile-card-br: 14px;
+  --mobile-card-bd: 1px solid rgba(255,255,255,0.12);
+  --mobile-card-shadow: 0 10px 24px rgba(0,0,0,.24);
+  --mobile-link-px: 1.1rem;
+  --mobile-link-py: .9rem;
+}
+
+/* ====================== BASE / LAYOUT ======================= */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text-dark);
+  line-height:1.6;
+  background-color: var(--bg-light-mint);
+  background-image: linear-gradient(
+    to bottom,
+    var(--primary) 0,
+    var(--primary) calc(var(--nav-h) + var(--nav-offset) + 14px + 2px),
+    transparent calc(var(--nav-h) + var(--nav-offset) + 14px + 2px)
+  );
+  background-repeat: no-repeat;
+  padding-top: calc(var(--nav-h) + var(--nav-offset));
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+/* ======================== NAV WRAPPER ======================== */
+.nav-wrapper{
+  position: fixed; left: 0; right: 0;
+  top: var(--nav-offset);
+  height: var(--nav-h);
+  z-index: 9999;
+  transition: background-color .35s ease, backdrop-filter .35s ease, box-shadow .35s ease;
+  background-color: transparent;
+}
+
+/* ========================== NAV BAR ========================== */
+.nav{
+  height: var(--nav-h);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--nav-gap);
+  background-color: var(--bg-pill);
+  border-radius: var(--nav-radius);
+  box-shadow: var(--shadow-default);
+  transition: background-color .35s ease, color .35s ease, box-shadow .35s ease;
+}
+.nav-wrapper.is-scrolled .nav{
+  background-color: var(--bg-pill-scrolled);
+  color: var(--text-light);
+  box-shadow: var(--shadow-scrolled);
+}
+
+/* ===================== LOGO / SLOGAN ===================== */
+.nav__left{ display:flex; align-items:center; gap:.75rem; min-width: 0; }
+.nav__logo img{
+  height: 44px; width: 44px; border-radius: 50%;
+  border: 2px solid var(--primary);
+  transition: border-color .35s ease, transform .15s ease;
+}
+.nav__logo:hover img{ transform: scale(1.05); }
+.nav-wrapper.is-scrolled .nav__logo img{ border-color: var(--text-light); }
+
+.nav__slogan{
+  font-size: .92rem; font-weight:600; color: var(--primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw;
+  transition: color .35s ease;
+}
+.nav-wrapper.is-scrolled .nav__slogan{ color:#e8f6f3; }
+
+/* ======================== MENU (TOP) ======================== */
+.nav__menu{
+  display:flex; align-items:center; justify-content:center;
+  gap:1.25rem; font-weight:700; position:relative;
+}
+.nav__menu > li > a{
+  padding:.55rem .45rem; color:#0f172a;
+  border-radius: 10px;
+  transition: color .2s ease, opacity .2s ease, transform .12s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+/* Desktop hover/focus (itens de texto) */
+.nav__menu > li > a:hover,
+.nav__menu > li > a:focus-visible{
+  background: var(--hover-bg-light);
+  color: var(--primary-strong);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Scrolled */
+.nav-wrapper.is-scrolled .nav__menu > li > a{ color:#fff; }
+.nav-wrapper.is-scrolled .nav__menu > li > a:hover,
+.nav-wrapper.is-scrolled .nav__menu > li > a:focus-visible{
+  background: var(--hover-bg-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.nav__menu > li > a:active{
+  transform: translateY(0);
+  filter: brightness(.98);
+}
+
+/* =================== SUBMENUS (DESKTOP) ==================== */
+.has-submenu{ position: relative; }
+.submenu{
+  position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  min-width: 220px;
+  background: #0b584f !important;
+  color:#fff !important;
+  border-radius:10px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+  padding:.5rem 0; display:none; z-index: 2000;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.nav-wrapper.is-scrolled .submenu{
+  background:#0b584f !important; color:#fff !important;
+}
+.has-submenu.open > .submenu{ display:block; }
+.submenu li a{
+  display:block; padding:.6rem 1rem;
+  color:#fff !important; font-weight:600;
+  border-radius:8px;
+  transition: background .15s ease, color .15s ease, transform .12s ease;
+}
+.submenu li a:hover,
+.submenu li a:focus-visible{
+  background: rgba(255,255,255,.12);
+  color:#fff;
+  transform: translateX(2px);
+  outline: none;
+}
+.submenu li a:active{ transform: translateX(0); }
+.submenu__divider{ height:1px; background: rgba(255,255,255,.2); margin:.4rem 0; }
+
+/* =================== BOTÃO LOGIN (DESKTOP & MOBILE) =================== */
+.nav__menu > li.nav__login > a.btn-login{
+  display:inline-block;
+  background: linear-gradient(180deg, #ffe082, #ffc107) !important;
+  color:#111111 !important;
+  font-weight: 900;
+  letter-spacing: .2px;
+  padding: .75rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--hover-outline);
+  box-shadow: 0 8px 22px rgba(255,193,7,.35), 0 0 0 1px rgba(0,0,0,.06) inset;
+  transition: filter .25s ease, transform .05s ease, box-shadow .25s ease, background-color .2s ease;
+}
+.nav-wrapper.is-scrolled .nav__menu > li.nav__login > a.btn-login{
+  background: linear-gradient(180deg, #ffe082, #ffc107) !important;
+  color:#111111 !important;
+}
+.nav__menu > li.nav__login > a.btn-login:hover,
+.nav__menu > li.nav__login > a.btn-login:focus-visible,
+.nav__menu > li.nav__login > a.btn-login.is-hover{
+  filter: brightness(1.06);
+  box-shadow: 0 10px 26px rgba(255,193,7,.42), 0 0 0 1px rgba(0,0,0,.06) inset;
+  transform: translateY(-1px);
+  outline: none;
+}
+.nav__menu > li.nav__login > a.btn-login:active{
+  transform: translateY(0);
+  filter: brightness(1.02);
+}
+
+/* ======================== TOGGLE MOBILE ===================== */
+.nav__toggle{
+  display:none; background:none; border:none; font-size:1.4rem;
+  cursor:pointer; color:#0f172a; margin-left:1rem; transition: color .35s ease;
+}
+.nav-wrapper.is-scrolled .nav__toggle{ color:#fff; }
+
+/* ========================== MOBILE ========================== */
+@media (max-width: 900px){
+  .nav{ padding: 0 1rem; }
+  .nav__slogan{ display:none; }
+  .nav__toggle{ display:block; margin-left:auto; }
+
+  /* Menu mobile – plano de fundo consistente e blur sutil */
+  .nav__menu{
+    position: fixed;
+    top: calc(var(--nav-h) + var(--nav-offset));
+    left:0; right:0;
+    background: var(--mobile-menu-bg) !important;
+    color:#fff !important;
+    padding:.5rem 0 .9rem 0;
+    display:none; flex-direction:column; align-items:stretch; gap:.35rem;
+    box-shadow: var(--mobile-card-shadow);
+    z-index: 3000;
+    backdrop-filter: blur(2px);
+  }
+  .nav__menu.is-open{ display:flex; }
+
+  /* Itens raiz do menu */
+  .nav__menu > li{
+    border-bottom:1px solid rgba(255,255,255,.10);
+  }
+  .nav__menu > li:last-child{ border-bottom:none; }
+
+  /* Links raiz */
+  .nav__menu > li > a{
+    color:#fff !important;
+    padding: var(--mobile-link-py) var(--mobile-link-px);
+    border-radius: 10px;
+    display:flex; align-items:center; gap:.5rem;
+  }
+  .nav__menu > li > a:hover,
+  .nav__menu > li > a:focus-visible{
+    background: var(--hover-bg-dark);
+    color:#ffffff !important;
+    outline: none;
+  }
+  .nav__menu > li > a:active{ background: rgba(255,255,255,0.22); }
+
+  /* Seta do item com submenu sempre visível e à direita */
+  .nav__menu .has-submenu > .submenu-toggle{
+    display:flex; align-items:center; justify-content:space-between;
+    width:100%;
+  }
+  .nav__menu .has-submenu > .submenu-toggle i{
+    margin-left:.75rem;
+    transition: transform .2s ease;
+  }
+  .nav__menu .has-submenu.open > .submenu-toggle i{
+    transform: rotate(180deg);
+  }
+
+  /* Submenu no mobile – como um “cartão” alinhado */
+  .nav__menu .submenu{
+    position: static; transform:none;
+    margin: .25rem var(--mobile-link-px) .2rem var(--mobile-link-px);
+    background: var(--mobile-card-bg) !important;
+    color:#fff !important;
+    border-radius: var(--mobile-card-br);
+    border: var(--mobile-card-bd);
+    box-shadow: var(--mobile-card-shadow);
+    padding:.35rem 0;
+    display:none;
+  }
+  .nav__menu .has-submenu.open > .submenu{ display:block; }
+
+  .nav__menu .submenu li a{
+    padding:.8rem 1rem;
+    border-radius:10px;
+  }
+  .nav__menu .submenu li a:hover,
+  .nav__menu .submenu li a:focus-visible{
+    background: rgba(255,255,255,.10);
+    outline:none;
+  }
+  .nav__menu .submenu__divider{ margin:.35rem .75rem; background: rgba(255,255,255,.18); }
+
+  /* Estado “ativo” do item pai com submenu aberto */
+  .nav__menu .has-submenu.open > .submenu-toggle{
+    background: rgba(255,255,255,.12);
+    border-radius: 10px;
+  }
+
+  /* Login no mobile – ocupa largura total com o mesmo visual */
+  .nav__menu > li.nav__login{
+    padding: .9rem 1rem 0;
+    border-bottom: none;
+  }
+  .nav__menu > li.nav__login > a.btn-login{
+    display:block;
+    width: 100%;
+    text-align:center;
+  }
+}
+
+/* ===================== BORDA MARAJOARA ====================== */
+.borda-marajoara-container{
+  width:100%;
+  background:transparent;
+  margin-top: 14px;
+  padding-bottom: 2px;
+}
+.borda-marajoara{ display:block; width:100%; height:auto; }

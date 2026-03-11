@@ -1,0 +1,87 @@
+/* ===== HERO ===== */
+.sb-hero {
+  padding: 64px 16px 40px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6faf8 100%);
+  text-align: center;
+}
+.sb-hero .container { max-width: 1100px; margin: 0 auto; }
+.sb-hero h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 8px; }
+.sb-hero p  { font-size: clamp(16px, 2.2vw, 18px); color: #4a4a4a; }
+
+/* ===== BLOCO SOBRE (imagem + texto) ===== */
+.sb-about { padding: 48px 16px; }
+.sb-about .container { max-width: 1100px; margin: 0 auto; }
+.sb-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 32px;
+  align-items: center;
+}
+.sb-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+  object-fit: cover;
+}
+.sb-texto h2 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+.sb-texto .divisor {
+  width: 72px; height: 4px; background: #ff6b35; border-radius: 4px; margin: 10px 0 18px;
+}
+.sb-texto p { line-height: 1.75; color: #333; font-size: 17px; }
+.sb-assinatura { margin-top: 14px; font-weight: 600; color: #0a6e4f; }
+
+/* ===== FILOSOFIA / PILARES ===== */
+.sb-pilares { padding: 36px 16px 24px; background: #ffffff; }
+.sb-pilares .container { max-width: 1100px; margin: 0 auto; }
+.sb-title { text-align: center; font-size: clamp(22px, 3.2vw, 32px); margin: 0 0 6px; }
+.sb-subtitle { text-align: center; color: #4a4a4a; margin: 0 0 22px; }
+
+.pilares-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.pilar-card{
+  background: #f7fbf9;
+  border: 1px solid #e7f0ec;
+  border-radius: 18px;
+  padding: 18px 16px;
+  box-shadow: 0 6px 16px rgba(10, 110, 79, 0.06);
+  transition: transform .2s ease, box-shadow .2s ease;
+  text-align: center;
+}
+.pilar-card:hover{ transform: translateY(-4px); box-shadow: 0 10px 22px rgba(10,110,79,.1); }
+.pilar-media{
+  width: 100%; aspect-ratio: 4/3; overflow: hidden; border-radius: 14px; margin-bottom: 10px;
+}
+.pilar-media img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.pilar-card h3{ margin: 8px 0 6px; font-size: 18px; color: #0a6e4f; }
+.pilar-card p{ margin: 0; color: #3f3f3f; line-height: 1.7; font-size: 15.5px; }
+
+/* ===== BOTÃO VOLTAR ===== */
+.sb-voltar { padding: 24px 16px 56px; background: #fff; }
+.sb-voltar .container{ max-width: 1100px; margin: 0 auto; text-align: center; }
+.btn-voltar{
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid #0a6e4f;
+  color: #0a6e4f;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease, transform .1s ease;
+}
+.btn-voltar:hover{ background: #0a6e4f; color: #fff; transform: translateY(-1px); }
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 990px){
+  .sb-grid{ grid-template-columns: 1fr; }
+  .sb-media{ order: -1; }
+}
+@media (max-width: 960px){
+  .pilares-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px){
+  .pilares-grid{ grid-template-columns: 1fr; }
+}

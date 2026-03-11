@@ -1,0 +1,120 @@
+/* ===== Estrutura — estilo específico desta página ===== */
+
+/* Hero */
+.hero-estrutura {
+  padding: 64px 16px 32px;
+  background: #f7f8fa;
+}
+.hero-estrutura .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-estrutura h1 {
+  font-size: clamp(28px, 4.2vw, 42px);
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: #e53935;
+  font-weight: 800;
+}
+.hero-estrutura p {
+  max-width: 860px;
+  margin: 0 auto;
+  font-size: clamp(16px, 1.8vw, 18px);
+  color: #444;
+}
+
+/* Seções de imagem + texto */
+.estrutura-section {
+  padding: 56px 16px;
+  background: #fff;
+}
+.estrutura-section:nth-of-type(even) {
+  /* alternância suave de fundo a cada bloco */
+  background: #fafafa;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Grid 2 colunas */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+}
+
+/* Invertido */
+.estrutura-section.invert .grid-2 {
+  grid-template-columns: 0.95fr 1.05fr;
+}
+.estrutura-section .col.media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+  object-fit: cover;
+}
+
+/* Texto */
+.estrutura-section .col.texto h2 {
+  font-size: clamp(22px, 3.5vw, 34px);
+  margin: 0 0 10px;
+  line-height: 1.25;
+  color: #202020;
+  font-weight: 800;
+}
+.estrutura-section .divisor {
+  width: 56px;
+  height: 4px;
+  background: #ff4b4b;
+  border-radius: 4px;
+  margin: 6px 0 16px;
+}
+.estrutura-section .col.texto p {
+  font-size: clamp(16px, 1.8vw, 18px);
+  color: #4b4b4b;
+  margin: 0 0 12px;
+}
+
+/* Botão "Voltar ao menu principal" (estilo local, sem afetar outras páginas) */
+.estrutura-voltar {
+  padding: 40px 16px 8px;
+  background: #fff;
+  text-align: center;
+}
+.btn-voltar-estrutura {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 2px solid #e53935;
+  font-weight: 700;
+  text-decoration: none;
+  color: #e53935;
+  transition: transform .18s ease, background-color .18s ease, color .18s ease;
+}
+.btn-voltar-estrutura:hover,
+.btn-voltar-estrutura:focus {
+  background: #e53935;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .estrutura-section.invert .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .estrutura-section.invert .col.texto { order: 0; }
+  .estrutura-section.invert .col.media { order: 1; }
+}
+
+/* Destaque para item ativo do submenu (mesmo padrão visual do site) */
+.submenu a.active { font-weight: 700; color: #e53935; }

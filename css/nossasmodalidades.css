@@ -1,0 +1,104 @@
+/* ==================================== */
+/* SEÇÃO DE CARDS - MODALIDADES        */
+/* ==================================== */
+
+:root{
+  /* Mantemos tokens locais não-tipográficos */
+  --accent:  #ffc107;
+  --text-dark: #1f2937;
+  --card-radius: 16px;
+}
+
+/* Container da seção */
+.carrossel-container {
+  max-width: 1200px;
+  margin: 4rem auto; 
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+/* Título H2 — herda de css/titulos.css */
+.carrossel-title {
+  /* NÃO definir cor/tamanho aqui — segue design system */
+  margin-bottom: 2rem;
+}
+
+/* Grade fluida e proporcional */
+.carrossel-cards-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Card */
+.card {
+  background-color: #ffffff;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0,0,0,0.02); 
+  transition: transform 0.3s ease, box-shadow .3s ease;
+  text-align: left;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.card:hover { 
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15); 
+}
+
+/* Mídia do card */
+.card-media{
+  height: clamp(210px, 22vw, 240px); 
+  border-top-left-radius: var(--card-radius);
+  border-top-right-radius: var(--card-radius);
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+}
+.card-image{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--focus-y, 20%);
+  display: block;
+}
+
+/* Conteúdo */
+.card-content { padding: 1.25rem; }
+
+/* Título H3 — herda de css/titulos.css */
+.card-content h3 { 
+  /* NÃO definir cor/tamanho — segue design system */
+  margin-bottom: 0.5rem; 
+}
+
+.card-content p  { color: var(--text-dark); font-size: 1rem; margin-bottom: 1.25rem; }
+
+/* Botão */
+.btn-saiba-mais {
+  display: inline-block;
+  background-color: var(--accent);
+  color: #000000; /* contraste */
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  font-weight: 800;
+  transition: background-color 0.25s, transform 0.05s ease;
+}
+.btn-saiba-mais:hover { background-color: #ffd740; }
+.btn-saiba-mais:active { transform: translateY(1px); }
+
+/* Responsivo — MOBILE */
+@media (max-width: 600px){
+  .carrossel-cards-wrapper { grid-template-columns: 1fr; gap: 1.5rem; }
+  .card-media{
+    height: clamp(220px, 60vw, 300px);
+  }
+  .card-image{
+    object-fit: cover !important;
+    object-position: 50% var(--focus-y-mobile, var(--focus-y, 20%)) !important;
+  }
+}
+
+/* Tablet pequeno */
+@media (min-width: 601px) and (max-width: 1024px){
+  .card-media { height: clamp(200px, 32vw, 240px); } 
+}

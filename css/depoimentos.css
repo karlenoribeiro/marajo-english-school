@@ -1,0 +1,131 @@
+/* ===== Depoimentos – versão com dots mais próximos (igual ao bloco preto) ===== */
+.deponovo{
+  background-color: #EAF8F4;
+  margin: 0;
+  padding: 28px 0 40px;
+  position: relative;
+}
+
+#testim-content{ margin-top: 1em; }
+
+.testim{ width:100%; }
+
+.testim .wrap{
+  position: relative;
+  width: 100%;
+  max-width: 1020px;
+  padding: 32px 20px;          /* respiro interno discreto */
+  margin: auto;
+}
+
+/* Setas */
+.testim .arrow{
+  display:block;
+  position:absolute;
+  color:#374151;
+  cursor:pointer;
+  font-size:2em;
+  top:50%;
+  transform:translateY(-50%);
+  transition:all .3s ease-in-out;
+  padding:5px;
+  z-index:2;
+}
+.testim .arrow.left{ left:10px; }
+.testim .arrow.right{ right:10px; }
+.testim .arrow:hover{ color:#0E8F78; }
+
+/* Dots – colados no conteúdo como no tema escuro */
+.testim .dots{
+  text-align:center;
+  position:absolute;
+  width:100%;
+  bottom:4px;                 /* ↓ de 10px para 4px */
+  left:0;
+  display:block;
+  z-index:1;
+  height:12px;
+}
+.testim .dots .dot{
+  list-style:none;
+  display:inline-block;
+  width:12px; height:12px; border-radius:50%;
+  border:1px solid #374151;
+  margin:0 8px;
+  cursor:pointer;
+  transition:all .25s ease-in-out;
+  position:relative;
+  background:transparent;
+}
+.testim .dots .dot.active,
+.testim .dots .dot:hover{
+  background:#0E8F78;
+  border-color:#0E8F78;
+}
+
+/* Contêiner e slides */
+.testim .cont{
+  position:relative;
+  overflow:hidden;
+  min-height:220px;           /* base; JS ajusta exatamente */
+}
+
+/* Slides – reduzimos o “pé” para aproximar o texto dos dots */
+.testim .cont > div{
+  text-align:center;
+  position:absolute;
+  inset:0;
+  padding:0 0 16px 0;         /* ↓ de 32px para 16px */
+  opacity:0;
+  will-change:opacity,transform;
+}
+.testim .cont > div.inactive{ opacity:1; }
+.testim .cont > div.active{ opacity:1; z-index:1; }
+
+/* Avatar, nome, texto */
+.testim .cont div .img img{
+  display:block;
+  width:100px; height:100px;
+  margin:auto;
+  border-radius:50%;
+  object-fit:cover;
+}
+.testim .cont div h2.depoimentonome{
+  color:#0E8F78;
+  font-size:1em;
+  margin:12px 0 10px;
+}
+.testim .cont div p.depoimentotexto{
+  font-size:1.05rem;
+  color:#1F2937;
+  width:min(80ch,88%);
+  margin:0 auto;
+  line-height:1.55;
+}
+
+/* Animações (mantidas) */
+@keyframes testim-scale{0%{box-shadow:0 0 0 0 #eee}35%{box-shadow:0 0 10px 5px #eee}70%{box-shadow:0 0 10px 5px #0E8F78}100%{box-shadow:0 0 0 0 #0E8F78}}
+@keyframes testim-content-in{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes testim-content-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-100%)}}
+@keyframes testim-show{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes testim-hide{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(0)}}
+
+.testim .cont div.active .img img{ animation:testim-show .45s ease-in-out forwards; }
+.testim .cont div.active h2{ animation:testim-content-in .35s ease-in-out forwards; }
+.testim .cont div.active p{ animation:testim-content-in .45s ease-in-out forwards; }
+.testim .cont div.inactive .img img{ animation:testim-hide .45s ease-in-out forwards; }
+.testim .cont div.inactive h2{ animation:testim-content-out .35s ease-in-out forwards; }
+.testim .cont div.inactive p{ animation:testim-content-out .45s ease-in-out forwards; }
+
+/* Mobile – ainda mais compacto (idêntico ao bloco preto) */
+@media (max-width: 480px){
+  .deponovo{ padding-bottom:52px; }
+  .testim .dots{ bottom:2px; }           /* bem colado */
+  .testim .cont{ min-height: 290px; }
+  .testim .cont > div{ padding-bottom:12px; }
+  .testim .cont div p.depoimentotexto{
+    width:92%;
+    font-size:1rem;
+    line-height:1.55;
+  }
+}

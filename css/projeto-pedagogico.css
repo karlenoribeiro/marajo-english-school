@@ -1,0 +1,243 @@
+/* ===== Página Projeto Pedagógico (MES) ===== */
+/* Fundo claro e tipografia legível, alinhado ao padrão do site */
+
+:root{
+  --mes-bg: #eef6f2;          /* fundo principal claro */
+  --mes-card: #ffffff;        /* cartões claros */
+  --mes-accent: #16a34a;      /* verde destaque */
+  --mes-accent-2: #22c55e;    /* verde claro hover */
+  --mes-text: #0f1b1a;        /* texto principal escuro */
+  --mes-text-dim: #3d4b49;    /* texto secundário */
+  --shadow: 0 10px 30px rgba(0,0,0,.12);
+  --shadow-strong: 0 16px 40px rgba(0,0,0,.18);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+.pp-container{ width: min(1200px, 92%); margin: 0 auto; }
+
+/* ===== HERO ===== */
+.pp-hero{
+  position: relative;
+  min-height: 52vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--mes-text);
+  overflow: hidden;
+  background: var(--mes-bg);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.pp-hero__content{ position: relative; z-index: 2; padding: 3.2rem 1rem 4rem; }
+.pp-hero h1{
+  font-size: clamp(2rem, 4vw + .5rem, 3rem);
+  line-height: 1.1;
+  margin-bottom: .6rem;
+  color: #0b1715;
+}
+.pp-hero p{
+  font-size: clamp(1rem, 1.1vw + .5rem, 1.2rem);
+  color: var(--mes-text-dim);
+}
+.pp-hero__bg{
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.86)),
+    url('../assets/bg-pedagogico.jpg') center/cover no-repeat;
+  z-index: 1;
+  filter: saturate(.95);
+}
+
+/* ===== Conteúdo textual ===== */
+.pp-conteudo{
+  background: var(--mes-bg);
+  color: var(--mes-text);
+  padding: 2.2rem 0 2.4rem;
+}
+
+/* GRID levemente mais respirado em telas grandes */
+.pp-text-grid{
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 1024px){
+  .pp-text-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px){
+  .pp-text-grid{ grid-template-columns: 1fr; }
+}
+
+/* ===== CARD — versão elegante e moderna ===== */
+.pp-text-card{
+  position: relative;
+  background:
+    radial-gradient(1200px 240px at 50% -20%, rgba(34,197,94,.08) 0%, transparent 60%),
+    linear-gradient(180deg, #fff 0%, #f9fdfb 100%);
+  border: 1px solid rgba(15,27,26,.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.25rem 1.25rem;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+  isolation: isolate; /* para o pseudo-elemento não vazar */
+  will-change: transform, box-shadow;
+}
+
+/* fileira fina/acento no topo do card sem mexer no HTML */
+.pp-text-card::before{
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 4px;
+  width: 64px;
+  background: linear-gradient(90deg, var(--mes-accent), var(--mes-accent-2));
+  border-top-left-radius: calc(var(--radius) - 2px);
+  border-bottom-right-radius: 10px;
+  opacity: .95;
+  transform: translateY(-1px);
+}
+
+/* brilho suave no foco/hover, elevando o card */
+.pp-text-card:hover,
+.pp-text-card:focus-within{
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-strong);
+  border-color: rgba(15,27,26,.14);
+  background:
+    radial-gradient(1200px 240px at 50% -20%, rgba(34,197,94,.12) 0%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f7fbf8 100%);
+}
+
+/* acessibilidade: respeita "reduzir movimento" */
+@media (prefers-reduced-motion: reduce){
+  .pp-text-card{ transition: none; }
+  .pp-text-card:hover,
+  .pp-text-card:focus-within{ transform: none; }
+}
+
+/* Títulos dos cards — mais peso e legibilidade */
+.pp-text-card h2{
+  margin: 0 0 .45rem;
+  font-size: 1.24rem;
+  line-height: 1.2;
+  color: #0d1b1a;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* linha sutil sob o título (sem alterar HTML) */
+.pp-text-card h2::after{
+  content: "";
+  display: block;
+  height: 2px;
+  width: 36px;
+  margin-top: .35rem;
+  background: linear-gradient(90deg, var(--mes-accent), transparent);
+  opacity: .7;
+}
+
+/* textos mais confortáveis para leitura */
+.pp-text-card p{
+  color: var(--mes-text-dim);
+  margin: .35rem 0 0;
+  font-size: 1.01rem;
+}
+
+/* ===== Bloco-título antes do carrossel ===== */
+.pp-bloco-titulo{
+  background: #ffffff;
+  color: var(--mes-text);
+  padding: 1.6rem 0 1.1rem;
+  text-align: center;
+  border-top: 1px solid rgba(0,0,0,.06);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.pp-bloco-titulo h2{ margin: 0 0 .2rem; }
+.pp-sub{ color: var(--mes-text-dim); }
+
+/* ===== Carrossel ===== */
+.pp-carousel{
+  background: #f7fbf8;
+  padding: 2rem 0 2.2rem;
+  color: var(--mes-text);
+}
+.pp-carousel-title{ margin: 0 0 .4rem; }
+.pp-carousel__sub{ color: var(--mes-text-dim); margin-bottom: .8rem; }
+.slider{
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid rgba(0,0,0,.06);
+  background: var(--mes-card);
+  box-shadow: var(--shadow);
+}
+.slider__track{ display: flex; transition: transform .4s ease; will-change: transform; }
+.slide{
+  position: relative;
+  min-width: 100%;
+  max-height: 480px;
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: end;
+  overflow: hidden;
+}
+.slide img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide__caption{
+  position: absolute; inset: auto 0 0 0;
+  padding: .9rem 1.1rem;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.45));
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+.slider__btn{
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 5; border: none; background: rgba(0,0,0,.35); color: #fff;
+  width: 42px; height: 42px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
+  transition: background .2s ease, transform .1s ease;
+}
+.slider__btn:hover{ background: rgba(0,0,0,.5); transform: translateY(-50%) scale(1.03); }
+.slider__btn.prev{ left: .6rem; } .slider__btn.next{ right: .6rem; }
+.slider__dots{ display: flex; gap: .4rem; justify-content: center; padding: .8rem 0 0; }
+.slider__dot{ width: 9px; height: 9px; border-radius: 50%; background: rgba(0,0,0,.25); border: none; cursor: pointer; }
+.slider__dot.is-active{ background: var(--mes-accent); }
+
+/* ===== FAQ ===== */
+.pp-faq{
+  background: #ffffff;
+  color: var(--mes-text);
+  padding: 2rem 0 2.6rem;
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+.pp-accordion{
+  background: var(--mes-card);
+  color: var(--mes-text);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: var(--radius);
+  padding: .9rem 1rem;
+  margin: .7rem 0;
+  box-shadow: var(--shadow);
+}
+.pp-accordion summary{ cursor: pointer; font-weight: 700; }
+.pp-accordion__content{ color: var(--mes-text-dim); margin-top: .45rem; }
+
+/* ===== Botão Voltar ===== */
+.pp-voltar{
+  background: #f7fbf8;
+  padding: 1.4rem 0 2.6rem;
+  text-align: center;
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+.btn-voltar{
+  display: inline-block;
+  padding: .9rem 1.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  background: var(--mes-accent);
+  color: #06110a;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, background .2s ease;
+}
+.btn-voltar:hover{ transform: translateY(-2px); background: var(--mes-accent-2); }
